@@ -45,11 +45,18 @@ body {
   color: var(--slate-800);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
 }
 
 /* ─── PAGE WRAPPER ─── */
-.page { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; }
-.page-wide { max-width: 1060px; margin: 0 auto; padding: 36px 20px 80px; }
+.page { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+.page-wide { max-width: 1060px; margin: 0 auto; padding: 24px 16px 80px; }
+
+@media (min-width: 640px) {
+  .page { padding: 36px 20px 80px; }
+  .page-wide { padding: 36px 20px 80px; }
+}
 
 /* ─── CARD ─── */
 .card {
@@ -59,7 +66,10 @@ body {
   box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
-.card-body { padding: 28px; }
+.card-body { padding: 20px; }
+@media (min-width: 640px) {
+  .card-body { padding: 28px; }
+}
 
 /* ─── SECTION HEADER ─── */
 .section-header {
@@ -74,7 +84,7 @@ body {
   font-size: 20px;
 }
 .section-header h2 {
-  font-size: 22px; font-weight: 800;
+  font-size: clamp(18px, 3vw, 22px); font-weight: 800;
   color: var(--slate-800); letter-spacing: -0.5px;
 }
 .section-header p { font-size: 13px; color: var(--slate-500); margin-top: 1px; }
@@ -96,6 +106,7 @@ body {
   background: #fff;
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
+  width: 100%;
 }
 .field input:focus, .field select:focus {
   border-color: var(--green-500);
@@ -197,8 +208,11 @@ body {
   background: var(--slate-50);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 16px;
   margin-bottom: 14px;
+}
+@media (min-width: 640px) {
+  .passenger-card { padding: 20px; }
 }
 .passenger-card-header {
   display: flex; align-items: center; justify-content: space-between;
@@ -211,11 +225,11 @@ body {
 }
 .passenger-grid {
   display: grid;
-  grid-template-columns: 1fr 80px 110px;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
-@media (max-width: 500px) {
-  .passenger-grid { grid-template-columns: 1fr; }
+@media (min-width: 500px) {
+  .passenger-grid { grid-template-columns: 1fr 80px 110px; }
 }
 
 /* ─── TRAIN CARD ─── */
@@ -223,10 +237,13 @@ body {
   background: #fff;
   border-radius: var(--radius-lg);
   border: 1px solid var(--slate-200);
-  padding: 24px;
+  padding: 16px;
   margin-bottom: 14px;
   box-shadow: var(--shadow-sm);
   transition: box-shadow 0.2s, border-color 0.2s;
+}
+@media (min-width: 640px) {
+  .train-card { padding: 24px; }
 }
 .train-card:hover {
   box-shadow: var(--shadow-md);
@@ -236,9 +253,9 @@ body {
   display: flex; align-items: center; gap: 12px;
   margin: 16px 0;
 }
-.train-route .station { flex: 0; min-width: 60px; }
+.train-route .station { flex: 0; min-width: 50px; }
 .train-route .station .time {
-  font-size: 22px; font-weight: 800; color: var(--slate-800);
+  font-size: clamp(16px, 3vw, 22px); font-weight: 800; color: var(--slate-800);
 }
 .train-route .station .code {
   font-size: 12px; font-weight: 700; color: var(--slate-400);
@@ -281,7 +298,7 @@ body {
 .pnr-display {
   background: linear-gradient(135deg, var(--green-700), var(--green-900));
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 24px;
   text-align: center;
   color: #fff;
   margin-bottom: 24px;
@@ -293,8 +310,9 @@ body {
 }
 .pnr-display .number {
   font-family: 'DM Mono', monospace;
-  font-size: 32px; font-weight: 500;
-  letter-spacing: 6px; color: #fff;
+  font-size: clamp(22px, 5vw, 32px); font-weight: 500;
+  letter-spacing: 4px; color: #fff;
+  word-break: break-all;
 }
 
 /* ─── SUCCESS SCREEN ─── */
@@ -310,7 +328,7 @@ body {
 
 /* ─── EMPTY STATE ─── */
 .empty-state {
-  text-align: center; padding: 60px 20px;
+  text-align: center; padding: 48px 20px;
   color: var(--slate-400);
 }
 .empty-state .icon { font-size: 48px; margin-bottom: 14px; }
@@ -321,4 +339,13 @@ body {
 @keyframes bounce {
   from { transform: translateY(0);   opacity: 0.6; }
   to   { transform: translateY(-8px); opacity: 1;  }
+}
+
+/* ─── NAVBAR MOBILE FIX ─── */
+@media (max-width: 640px) {
+  /* Prevent navbar items from overflowing */
+  nav, header {
+    overflow-x: hidden;
+    width: 100%;
+  }
 }
