@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import PaymentModal from "./PaymentModal";
 
 const CLASS_PRICE = { "SL": 450, "3A": 1100, "2A": 1600, "1A": 2800, "CC": 700, "EC": 1400 };
 const CLASSES = ["SL", "3A", "2A", "1A", "CC"];
 
 function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
+  const navigate = useNavigate();
+
   const [open, setOpen]               = useState(false);
   const [selectedClass, setClass]     = useState("SL");
   const [passengers, setPassengers]   = useState([{ name: "", age: "", gender: "" }]);
@@ -14,7 +17,6 @@ function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
   const [loading, setLoading]         = useState(false);
   const [formErr, setFormErr]         = useState(null);
 
-  // ✅ localStorage se lo
   const userId = localStorage.getItem("userId") || 1;
   const token  = localStorage.getItem("token")  || "";
 
@@ -47,7 +49,6 @@ function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
     setShowPayment(false);
     setLoading(true);
 
-    // ✅ userId dynamic + token header
     const data = { userId: Number(userId), trainId, passengers };
 
     fetch("https://railbook-backend.onrender.com/bookings/book", {
@@ -83,7 +84,11 @@ function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
   if (!open) return (
       <div style={{ marginTop: 16 }}>
         <button onClick={() => {
-          if (!token) { alert("Please login to book tickets!"); window.location.href = "/login"; return; }
+          if (!token) {
+            // ✅ Alert nahi, seedha login page pe navigate
+            navigate("/login");
+            return;
+          }
           setOpen(true);
         }} style={{
           display: "flex", alignItems: "center", gap: 8,
@@ -192,11 +197,11 @@ function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
 
               {formErr && <div className="alert alert-error fade-in" style={{ marginBottom: 12 }}>❌ {formErr}</div>}
 
-              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                 {passengers.length < 6 && (
-                    <button className="btn btn-secondary" onClick={addPassenger} style={{ flex: 1 }}>+ Add Passenger</button>
+                    <button className="btn btn-secondary" onClick={addPassenger} style={{ flex: 1, minWidth: 140 }}>+ Add Passenger</button>
                 )}
-                <button className="btn btn-primary" style={{ flex: 2 }}
+                <button className="btn btn-primary" style={{ flex: 2, minWidth: 140 }}
                         onClick={() => { if (validatePassengers()) setStep(2); }}>
                   Review Details →
                 </button>
@@ -243,9 +248,9 @@ function BookTicket({ trainId, trainName = "Train", seats = 0 }) {
               )}
 
               {!loading && (
-                  <div style={{ display: "flex", gap: 10 }}>
-                    <button className="btn btn-secondary" onClick={() => setStep(1)} style={{ flex: 1 }}>← Edit</button>
-                    <button className="btn btn-primary btn-lg" onClick={() => setShowPayment(true)} style={{ flex: 2 }}>
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <button className="btn btn-secondary" onClick={() => setStep(1)} style={{ flex: 1, minWidth: 100 }}>← Edit</button>
+                    <button className="btn btn-primary btn-lg" onClick={() => setShowPayment(true)} style={{ flex: 2, minWidth: 160 }}>
                       💳 Pay ₹{totalAmount.toLocaleString("en-IN")}
                     </button>
                   </div>
