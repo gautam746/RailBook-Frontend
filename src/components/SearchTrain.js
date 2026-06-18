@@ -89,7 +89,7 @@ function SearchTrain() {
                       value={source}
                       onChange={e => setSource(e.target.value)}
                       onKeyDown={e => e.key === "Enter" && searchTrain()}
-                      placeholder="e.g. New Delhi"
+                      placeholder="e.g. Delhi"
                       style={{
                         width: "100%", padding: "10px 0",
                         border: "none", borderBottom: "2px solid #22c55e",
